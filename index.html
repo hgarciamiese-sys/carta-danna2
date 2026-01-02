@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para Danna 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Times New Roman", serif;
+}
+
+.sobre {
+  width: 340px;
+  height: 230px;
+  background: #ffffff;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+  perspective: 1000px;
+  overflow: hidden;
+}
+
+.tapa {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 170px solid transparent;
+  border-right: 170px solid transparent;
+  border-bottom: 120px solid #e6396a;
+  transform-origin: top;
+  transition: transform 1s ease;
+  backface-visibility: hidden;
+}
+
+.carta {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  padding: 18px;
+  transform: translateY(100%);
+  transition: transform 1s ease;
+  overflow-y: auto;
+}
+
+.abierto .tapa {
+  transform: rotateX(180deg);
+}
+
+.abierto .carta {
+  transform: translateY(0);
+}
+
+h2 {
+  color: #e6396a;
+  margin-top: 0;
+}
+
+p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.firma {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.descargar {
+  margin-top: 25px;
+  padding: 14px 24px;
+  background: #e6396a;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirCarta()">
+  <div class="tapa"></div>
+
+  <div class="carta">
+    <h2>Feliz cumpleaños, mi vida hermosa 💓</h2>
+
+    <p>
+      Feliz cumpleaños, mi vida hermosa. Te quiero muchísimo y deseo que sigas
+      cumpliendo muchos años más, mi amor. Espero estar siempre contigo en cada
+      cumpleaños.
+    </p>
+
+    <p>
+      Gracias por existir y por hacer mis días más felices; eres mi razón,
+      mi fuerza y mi alegría.
+    </p>
+
+    <p>
+      Hoy celebramos el día en que nació la persona que cambió mi forma de ver
+      el mundo.
+    </p>
+
+    <div class="firma">
+      Con todo mi amor 💖<br>
+      Hansel
+    </div>
+  </div>
+</div>
+
+<!-- Botón de descarga -->
+<a class="descargar" href="carta-descargar.html" download>
+  Descargar la carta 💖
+</a>
+
+<!-- Música romántica libre -->
+<audio id="musica" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/26/audio_8c7c2a1d78.mp3?filename=love-ambient-112191.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function abrirCarta() {
+  const sobre = document.querySelector(".sobre");
+  const musica = document.getElementById("musica");
